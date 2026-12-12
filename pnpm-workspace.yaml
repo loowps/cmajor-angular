@@ -6,3 +6,4 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
 minimumReleaseAge: 1440
+pmOnFail: error
