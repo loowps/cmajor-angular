@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/dist-clap
 /tmp
 /out-tsc
 /bazel-out

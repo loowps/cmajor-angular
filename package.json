@@ -6,6 +6,8 @@
     "start": "pnpm run dev",
     "dev": "ng build --watch --configuration development",
     "build": "ng build",
+    "build-clap": "pnpm run build && pnpm run generate-clap",
+    "generate-clap": "cmaj generate --target=clap --clapIncludePath=../clap/include --output=dist-clap dist/browser/gain.cmajorpatch",
     "test": "ng test --watch=false",
     "test:watch": "ng test",
     "test:coverage": "ng test --watch=false --coverage",
