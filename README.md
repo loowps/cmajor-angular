@@ -21,7 +21,6 @@ Tested with Cmajor Version: 1.0.2944 running the cmaj-plugin in Bitwig v6 on Win
 
 [cmajor]: https://github.com/cmajor-lang/cmajor
 [angular]: https://angular.dev/
-[esbuild]: https://esbuild.github.io/
 [Spotify]: https://open.spotify.com/artist/2jOQrKX3rRoZORPfFcXaYU
 [Apple Music]: https://music.apple.com/us/artist/loowps/1326334750
 [Bandcamp]: https://loowps.bandcamp.com
