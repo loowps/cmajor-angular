@@ -7,7 +7,26 @@ import { InjectionToken } from '@angular/core';
 
 const cmajViewElementTag = 'cmaj-app';
 
+const globalStylesheetUrl = new URL('./styles.css', import.meta.url).href;
+
 export const PATCH_CONNECTION = new InjectionToken<PatchConnection>('patchConnection');
+
+function loadGlobalStylesheet(): Promise<void> {
+  if (document.head.querySelector(`link[href="${globalStylesheetUrl}"]`)) {
+    return Promise.resolve();
+  }
+
+  return new Promise(resolve => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = globalStylesheetUrl;
+    link.addEventListener('load', () => resolve(), { once: true });
+    link.addEventListener('error', () => resolve(), { once: true });
+    document.head.appendChild(link);
+  });
+}
+
+const globalStylesheetLoaded = loadGlobalStylesheet();
 
 class CmajApp extends HTMLElement {
   private patchConnection?: PatchConnection;
@@ -17,7 +36,9 @@ class CmajApp extends HTMLElement {
     this.patchConnection = patchConnection;
   }
 
-  connectedCallback() {
+  async connectedCallback() {
+    await globalStylesheetLoaded;
+
     bootstrapApplication(AppComponent, {
       providers: [
         { provide: PATCH_CONNECTION, useValue: this.patchConnection },
